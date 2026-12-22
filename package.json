@@ -4,10 +4,19 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "pretest": "npm run build",
     "test": "node --test tests/*.test.mjs",
+    "test:android": "npm run build && node tests/android/run.mjs",
     "build": "tsc -p tsconfig.json"
   },
   "devDependencies": {
     "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@capacitor-community/sqlite": "9.0.0",
+    "@capacitor/core": "9.2.1",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.3",
+    "@capawesome/capacitor-file-picker": "9.0.0"
   }
 }
