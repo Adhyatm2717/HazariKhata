@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HazriKhata</string>
+    <string name="title_activity_main">HazriKhata</string>
+    <string name="package_name">com.hazrikhata.app</string>
+    <string name="custom_url_scheme">com.hazrikhata.app</string>
+</resources>
