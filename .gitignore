@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.env
+*.env.*
+**/key.properties
+**/keystore.properties
