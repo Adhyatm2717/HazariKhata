@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { ArrowLeft, BookOpenText, CalendarDays, ChevronLeft, ChevronRight, Download, History, Pencil, Plus, Settings, Store as StoreIcon, Trash2, Upload, Users, Wallet } from 'lucide-react';
+import { CREATOR_CREDIT } from './LaunchScreen.js';
 import { openAndroidDatabase } from './android-database.js';
 import { confirmRestore, pickBackup, shareBackup } from './android-backup.js';
 import { backupReminderDue, emptyData, type AppData, type Repository } from './database.js';
@@ -256,7 +257,7 @@ export function App() {
       <div className="top-brand"><span className="brand-icon"><BookOpenText size={23} /></span><strong>HazriKhata</strong></div>
       <button className="icon-button" aria-label="Settings" onClick={() => setView('settings')}><Settings size={22} /></button>
     </header>
-    <main className="content">
+    <main className={view === 'settings' ? 'content settings-page' : 'content'}>
       {view !== 'stores' && <button className="back" onClick={back}><ArrowLeft size={19} /> {view === 'history' ? 'Store home' : view === 'settings' ? 'Back' : 'Stores'}</button>}
       {view === 'stores' && <>
         <div className="page-heading"><div><p className="eyebrow">Your ledger</p><h1>Stores</h1></div><span className="count">{data.stores.length} {data.stores.length === 1 ? 'store' : 'stores'}</span></div>
@@ -321,6 +322,7 @@ export function App() {
           <button className="primary wide" disabled={busy} onClick={() => void run(() => shareBackup(repo), 'Backup shared')}><Upload size={20} /> Back up now</button>
           <button className="secondary wide" disabled={busy} onClick={() => void startRestore()}><Download size={20} /> Restore</button>
         </section>
+        <footer className="settings-credit">{CREATOR_CREDIT}</footer>
       </>}
     </main>
     {notice && <div className="toast" role="status">{notice}</div>}
